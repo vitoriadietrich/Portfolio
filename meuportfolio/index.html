@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <!-- Open Graph para LinkedIn -->
+    <meta property="og:title" content="Portfólio">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://bright-mandazi-5b8f8a.netlify.app/">
+    <title>Vitória de Jesus Dietrich</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link rel="icon" href="assets/favicon.png" type="image/x-icon">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET ===== */
+        * { margin:0; padding:0; box-sizing:border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #0f0f1a; color:#fff; overflow-x:hidden; }
+        a { text-decoration:none; color:inherit; }
+
+        /* ===== HEADER ===== */
+        header { position:fixed; top:0; width:100%; padding:20px 50px; display:flex; justify-content:space-between; align-items:center; z-index:100; background:rgba(15,15,26,0.7); backdrop-filter:blur(5px); transition:.3s; }
+        header.scrolled { background: rgba(15,15,26,0.95); }
+        header .logo h1 { font-weight:bold; color:#00f0ff; font-size:28px; }
+        header .logo h1 .dev { color:#bb00ff; }
+        nav a { margin-left:20px; color:#fff; font-weight:500; transition:.3s; }
+        nav a:hover { color:#ff00ff; }
+
+        /* ===== HERO ===== */
+        .hero { position:relative; height:100vh; display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center; overflow:hidden; }
+        #particles-js { position:absolute; width:100%; height:100%; top:0; left:0; z-index:0; }
+        .hero-content { position:relative; z-index:1; }
+        .hero h1 { font-size:80px; color:#00f0ff; margin-bottom:10px; text-shadow: 0 0 10px #00f0ff; }
+        .hero h2 { font-size:1.5rem; color:#ff00ff; height:30px; }
+        .hero .cta { margin-top:20px; }
+        .hero .cta button { padding:12px 25px; margin:0 10px; border:none; border-radius:5px; cursor:pointer; font-weight:bold; background: linear-gradient(90deg,#00f0ff,#ff00ff); color:#fff; transition:.3s; }
+        .hero .cta button:hover { transform:scale(1.1); box-shadow:0 0 15px #00f0ff, 0 0 25px #ff00ff; }
+
+        /* ===== SOBRE ===== */
+        #sobre { padding:100px 50px; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:50px; background:#121225; }
+        #sobre img { width:300px; border-radius:15px; border:3px solid #00f0ff; box-shadow:0 0 20px #00f0ff; }
+        .sobre-text { max-width:600px; }
+        .sobre-text h2 { font-size:2rem; color:#ff00ff; margin-bottom:10px; }
+        .sobre-text p { margin-top:10px; line-height:1.6; font-weight:300; }
+
+        /* ===== SKILLS ===== */
+        #skills { padding:80px 50px; text-align:center; background:#0e0e20; }
+        #skills h2 { font-size:2.8rem; color:#00f0ff; margin-bottom:50px; }
+        .skills-container { display:flex; justify-content:center; gap:40px; flex-wrap:wrap; }
+        .skill-card { background:#1a1a2e; border-radius:20px; padding:30px 20px; width:250px; transition: transform 0.3s ease, box-shadow 0.3s ease; display:flex; flex-direction:column; align-items:center; gap:15px; cursor:pointer; }
+        .skill-card:hover { transform:translateY(-10px) scale(1.05); box-shadow:0 0 25px #00f0ff, 0 0 25px #ff00ff; }
+        .skill-icon { font-size:4rem; color:#00f0ff; transition: all 0.4s ease; }
+        .skill-card:hover .skill-icon { color:#ff00ff; transform:rotate(20deg) scale(1.2); }
+        .skill-card h3 { font-size:1.5rem; color:#fff; margin:0; }
+        .skill-card p { color:#ccc; font-size:1rem; }
+
+        /* ===== PORTFOLIO ===== */
+        #portfolio { padding:80px 20px; background:#0e0e20; text-align:center; }
+        #portfolio h2 { font-size:2.8rem; margin-bottom:50px; color:#00f0ff; }
+        .carousel-container { position:relative; display:flex; align-items:center; justify-content:center; }
+        .carousel-track-wrapper { overflow:hidden; width:100%; max-width:1100px; padding:40px 0; }
+        .carousel-track { display:flex; transition: transform 0.5s ease-in-out; list-style:none; padding:0; margin:0; }
+        .project-card { min-width:380px; margin:0 20px; background:#1a1a2e; border-radius:20px; overflow:hidden; transition:transform 0.3s ease; display:flex; flex-direction:column; }
+        .project-card:hover { transform:scale(1.07); }
+        .project-card img { width:100%; height:auto; object-fit:cover; }
+        .project-card .info { padding:20px; text-align:left; }
+        .project-card h3 { color:#00f0ff; margin-bottom:12px; font-size:1.6rem; }
+        .project-card p { font-size:1rem; color:#ccc; margin-bottom:12px; }
+        .project-card .tech { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+        .project-card .tech span { background:#ff00ff; padding:5px 10px; border-radius:6px; font-size:0.85rem; }
+        .project-card .button { display:inline-block; text-decoration:none; color:#fff; background:#00f0ff; padding:10px 18px; border-radius:10px; font-weight:bold; transition:all 0.3s ease; }
+        .project-card .button:hover { background:#ff00ff; transform:scale(1.08); }
+        .carousel-btn { position:absolute; top:50%; transform:translateY(-50%); background:#00f0ff; border:none; padding:18px; border-radius:50%; cursor:pointer; color:#fff; font-size:1.4rem; z-index:10; transition:.3s; }
+        .carousel-btn:hover { background:#ff00ff; }
+        .carousel-btn.prev { left:-50px; }
+        .carousel-btn.next { right:-50px; }
+
+        /* ===== CONTATO ===== */
+        #contato { background:#0e0e20; padding:80px 20px; color:#fff; display:flex; justify-content:center; align-items:center; }
+        .contato-container { width:100%; max-width:600px; text-align:center; }
+        .contato-container h2 { font-size:2.5rem; margin-bottom:10px; color:#00f0ff; }
+        .contato-container p { margin-bottom:40px; color:#ccc; }
+        .contact-form { display:flex; flex-direction:column; gap:25px; }
+        .input-group { position:relative; }
+        .input-group input, .input-group textarea { width:100%; padding:15px; background:transparent; border:2px solid #555; border-radius:10px; color:#fff; font-size:1rem; transition:all 0.3s ease; }
+        .input-group input:focus, .input-group textarea:focus { border-color:#00f0ff; box-shadow:0 0 15px #00f0ff50; outline:none; }
+        .input-group label { position:absolute; top:50%; left:15px; color:#888; pointer-events:none; transform:translateY(-50%); transition:.3s; }
+        .input-group input:focus + label, .input-group input:not(:placeholder-shown) + label,
+        .input-group textarea:focus + label, .input-group textarea:not(:placeholder-shown) + label {
+            top:-10px; left:10px; font-size:0.8rem; color:#00f0ff; background:#0e0e20; padding:0 5px;
+        }
+        .btn-submit { background: linear-gradient(90deg, #00f0ff, #cc00ff, #9000ff); border:none; padding:15px; font-size:1.1rem; color:#fff; border-radius:10px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px; transition:.3s; }
+        .btn-submit:hover { transform:scale(1.05); box-shadow:0 0 20px #00f0ff,0 0 20px #ff00ff,0 0 20px #00ff7f; }
+        .btn-submit i { animation: float 2s infinite; }
+        @keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-5px); } }
+
+        /* ===== FOOTER ===== */
+        footer { position:relative; background:#0a0a1f; padding:60px 20px; text-align:center; overflow:hidden; color:#fff; }
+        .footer-container { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; gap:15px; }
+        .footer-container p { margin:0; font-size:1rem; color:#ccc; }
+        .footer-socials { display:flex; gap:25px; margin-top:15px; }
+        .footer-socials a { color:#fff; font-size:2rem; transition:.3s; position:relative; }
+        .footer-socials a:hover { color:#00f0ff; transform:scale(1.3) rotate(10deg); text-shadow:0 0 15px #00f0ff; }
+        #footer-particles { position:absolute; top:0; left:0; width:100%; height:100%; z-index:1; pointer-events:none; }
+
+        /* ===== MODO CLARO ===== */
+body.light-mode {
+    background: #f5f5f5; /* fundo claro */
+    color: #000; /* cor padrão do texto geral */
+}
+
+/* Sobre-text específico */
+body.light-mode .sobre-text p,
+body.light-mode .sobre-text h1 {
+    color: #ffffff; /* mantém parágrafo e h1 brancos no modo claro */
+}
+
+/* Mantém h2 "Quem sou eu?" roxo sempre */
+.sobre-text h2 {
+    color: #ff00ff; /* roxo */
+}
+    </style>
+
+    <style>
+      @media (max-width: 480px) {
+  /* ===== HEADER ===== */
+  header {
+    padding: 10px 5%; /* reduz o padding */
+  }
+
+  .logo h1 {
+    font-size: 24px !important; /* diminui o nome */
+    margin: 0 auto !important; /* centraliza */
+    text-align: center;
+  }
+
+  .logo h1 .dev {
+    font-size: 16px !important; /* diminui "| Dev." */
+  }
+
+  nav {
+    display: none; /* esconde nav desktop */
+  }
+
+  .cool-burger {
+    display: flex; /* mostra o burger */
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+  }
+
+  /* ===== HERO ===== */
+  .hero-content h1 {
+    font-size: 28px !important; /* diminui o nome */
+  }
+
+  .hero-content h2 {
+    font-size: 16px !important; /* diminui o typed.js */
+  }
+
+  .cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px; /* espaçamento entre os botões */
+    margin-top: 20px !important;
+  }
+
+  .cta button {
+    width: 80% !important; /* ocupa mais largura na tela pequena */
+    font-size: 14px !important;
+    margin: 0 auto !important;
+  }
+  @media (max-width: 480px) {
+  .foto-profissional {
+    margin-top: -50% !important; /* ajusta para subir a foto */
+  }
+}
+@media (max-width: 480px) {
+  .sobre-text {
+    margin-top: -16% !important;
+  }
+}
+}
+    </style>
+</head>
+<body style="background-color: #0e0e20;">
+    <!-- HEADER -->
+    <header>
+
+        <!-- Botão alternar tema -->
+<div id="theme-toggle" style="cursor:pointer; width:60px; height:60px; display:flex; align-items:center; justify-content:center;">
+    <svg id="theme-icon" viewBox="0 0 64 64" width="60" height="60">
+        <defs>
+            <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#6a5af9"/>
+                <stop offset="100%" stop-color="#3b82f6"/>
+            </linearGradient>
+        </defs>
+
+        <!-- Sol -->
+        <g id="sun" fill="url(#grad)" style="display:none;">
+            <circle cx="32" cy="32" r="12"/>
+            <g stroke="url(#grad)" stroke-width="2" stroke-linecap="round">
+                <line x1="32" y1="2" x2="32" y2="14"/>
+                <line x1="32" y1="50" x2="32" y2="62"/>
+                <line x1="2" y1="32" x2="14" y2="32"/>
+                <line x1="50" y1="32" x2="62" y2="32"/>
+                <line x1="10" y1="10" x2="18" y2="18"/>
+                <line x1="46" y1="10" x2="54" y2="18"/>
+                <line x1="10" y1="54" x2="18" y2="46"/>
+                <line x1="46" y1="54" x2="54" y2="46"/>
+            </g>
+            <circle cx="32" cy="32" r="4" fill="white" opacity="0.3"/>
+        </g>
+
+        <!-- Lua -->
+        <g id="moon" fill="url(#grad)" style="display:block;">
+            <path d="M32 16a16 16 0 1 0 16 16 12 12 0 1 1-16-16z"/>
+        </g>
+    </svg>
+</div>
+
+<style>
+  @media (max-width: 320px) {
+    #theme-toggle {
+      margin-left: -40px !important; /* ajusta o valor conforme precisar */
+    }
+  }
+</style>
+
+<style>
+/* TRANSIÇÃO GLOBAL */
+body, header, nav, section, footer, .project-card {
+    transition: all 0.5s ease;
+}
+
+/* TEMA CLARO */
+body.light-mode {
+    background: #ffffff;
+    color: #111111;
+}
+
+body.light-mode header {
+    background: #f0f0f0;
+    color: #111;
+}
+
+body.light-mode nav a {
+    color: #111;
+}
+body.light-mode nav a:hover {
+    color: #6a5af9;
+}
+
+body.light-mode #sobre {
+    background: #fefefe;
+    color: #111;
+}
+
+body.light-mode #skills {
+    background: #f7f7f7;
+    color: #111;
+}
+
+body.light-mode #portfolio {
+    background: #f7f7f7;
+    color: #111;
+}
+
+body.light-mode .project-card {
+    background: #ffffff;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    color: #111;
+}
+body.light-mode .project-card:hover {
+    box-shadow: 0 6px 25px rgba(106,90,249,0.3);
+}
+
+body.light-mode #contato {
+    background: #f0f0f0;
+    color: #111;
+}
+
+body.light-mode footer {
+    background: #dbe7ff;
+    color: #111;
+}
+body.light-mode footer * {
+    color: #111 !important; /* garante que todos os textos do footer fiquem pretos */
+}
+
+body.light-mode .footer-socials a:hover {
+    color: #6a5af9;
+    text-shadow: 0 0 15px #6a5af9;
+}
+
+#theme-icon {
+    transition: transform 0.5s ease;
+}
+
+/* Mantém a cor original do nome e da função mesmo no tema claro */
+body.light-mode .nome,
+body.light-mode .funcao {
+    color: #6a5af9; /* ou a cor exata que estava antes */
+}
+/* Textos dentro dos cards no tema claro */
+body.light-mode .project-card,
+body.light-mode .project-card * {
+    color: #111 !important; /* força para preto */
+}
+body.light-mode .light-mode-text {
+    color: #111 !important; /* força o texto a ficar preto no modo claro */
+}
+/* Texto dentro das caixas de contato no modo claro */
+body.light-mode #contato input,
+body.light-mode #contato textarea {
+    color: #111; /* texto digitado ficará preto */
+}
+body.light-mode #contato p {
+    color: #111;
+}
+body.light-mode #hero {
+    background: linear-gradient(135deg, #f0f0f0, #d9d9d9); /* ou qualquer cor/claro que você quiser */
+}
+</style>
+
+<script>
+const themeToggle = document.getElementById('theme-toggle');
+const icon = document.getElementById('theme-icon');
+const sun = document.getElementById('sun');
+const moon = document.getElementById('moon');
+
+themeToggle.addEventListener('click', () => {
+    const isLight = document.body.classList.toggle('light-mode');
+
+    // Animação do ícone
+    icon.style.transform = 'rotate(360deg) scale(1.2)';
+    setTimeout(() => { icon.style.transform = 'rotate(0deg) scale(1)'; }, 700);
+
+    // Alterna ícones
+    if(isLight){
+        sun.style.display = 'block';
+        moon.style.display = 'none';
+    } else {
+        sun.style.display = 'none';
+        moon.style.display = 'block';
+    }
+});
+</script>
+
+        <style>
+/* Desktop mantém igual */
+.logo h1 {
+  font-size: 38px;
+  margin-left: -8%;
+}
+
+.logo h1 .dev {
+  font-size: 24px;
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+  margin-left: 10% !important;
+}
+
+nav a {
+  font-size: 20px;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Responsivo: esconde o nav em telas pequenas (320px) */
+@media (max-width: 480px) {
+  nav {
+    display: none; /* esconde os links */
+  }
+
+  .logo h1 {
+    font-size: 24px;
+    margin: 5px 0;
+    text-align: center;
+  }
+
+  .logo h1 .dev {
+    font-size: 16px;
+  }
+}
+</style>
+
+<div class="logo">
+    <h1>Vitória<span class="dev"> | Dev.</span></h1>
+</div>
+
+<style> 
+.logo h1 {
+    font-size: 20px !important; /* diminui o nome */
+    margin-left: -90%;
+  }
+
+  .logo h1 .dev {
+    font-size: 20px !important; /* diminui o “| Dev.” */
+  }
+</style>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#skills">Skills</a>
+    <a href="#portfolio">Projetos</a>
+    <a href="#contato">Contato</a>
+</nav>
+        
+        <!-- HTML -->
+<nav class="nav-container">
+  <div class="cool-burger" id="coolBurger">
+    <div class="triangle tri1"></div>
+    <div class="triangle tri2"></div>
+    <div class="triangle tri3"></div>
+  </div>
+
+  <style>
+    /* Responsivo */
+@media (max-width: 320px) {
+  nav.desktop-nav {
+    display: none;
+  }
+
+  .cool-burger {
+    display: block; /* aparece */
+    position: absolute; /* posiciona ao lado do nome */
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    cursor: pointer;
+  }
+}
+  </style>
+</nav>
+
+<!-- CSS -->
+<style>
+/* Seu burger já existente permanece igual */
+.cool-burger {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 8px;
+  position: relative;
+  z-index: 1001; /* garante que fique acima do menu */
+}
+
+.triangle {
+  width: 0;
+  height: 0;
+  border-left: 25px solid transparent;
+  border-right: 25px solid transparent;
+  border-bottom: 10px solid #6a5af9;
+  transition: all 0.5s ease;
+  filter: drop-shadow(0 0 8px #6a5af9);
+}
+
+.tri1 { transform: rotate(-10deg); }
+.tri2 { transform: rotate(0deg); }
+.tri3 { transform: rotate(10deg); }
+
+.cool-burger.active .tri1 { transform: rotate(45deg) translate(5px, 5px); }
+.cool-burger.active .tri2 { opacity: 0; }
+.cool-burger.active .tri3 { transform: rotate(-45deg) translate(5px, -5px); }
+
+/* Menu mobile escondido por padrão */
+.mobile-menu {
+  display: none;
+  position: absolute;
+  top: 70px; /* abaixo do burger */
+  right: 0;
+  background: #1a1a1a;
+  padding: 20px;
+  border-radius: 8px;
+  width: 200px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+.mobile-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.mobile-menu ul li {
+  margin: 15px 0;
+}
+
+.mobile-menu ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+@media (max-width: 320px) {
+  nav.desktop-nav { 
+    display: none; /* esconde apenas nav desktop */ 
+  }
+
+  .cool-burger {
+    display: flex; /* mostra o burger */
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    z-index: 1001;
+  }
+}
+
+</style>
+
+<!-- JS -->
+<script>
+const coolBurger = document.getElementById('coolBurger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+coolBurger.addEventListener('click', () => {
+  coolBurger.classList.toggle('active');
+  mobileMenu.style.display = mobileMenu.style.display === 'block' ? 'none' : 'block';
+});
+</script>
+
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+         <div id="particles-js"></div> <div class="hero-content"> <h1 style="text-shadow: none; ">Vitória de Jesus Dietrich</h1> <h2 id="typed"></h2> <div class="cta">
+            <button onclick="window.open('assets/curriculo-vitoria.pdf', '_blank')" style="font-size: 18px;">Baixar CV</button>
+            <button onclick="document.querySelector('#portfolio').scrollIntoView({behavior:'smooth'})" style="font-size: 18px;">Meus Projetos</button>
+        </div>
+    </div>
+
+    <style>
+/* Responsivo apenas para telas de 320px */
+@media (max-width: 320px) {
+    .hero-content h1 {
+        font-size: 28px; /* diminui o tamanho do nome */
+    }
+
+    .hero-content h2 {
+        font-size: 17px; /* diminui o tamanho do texto do Typed.js */
+    }
+
+    .cta button {
+        font-size: 16px;  /* diminui os botões */
+        display: block;
+        margin: 8% auto 0; /* mais espaçamento entre eles */
+        width: 80%; /* opcional: ocupa mais largura na tela pequena */
+    }
+}
+</style>
+
+    <style>
+/* Responsivo para telas até 320px */
+@media (max-width: 320px) {
+  .cta button:first-child {
+    margin-bottom: 6px !important; /* aumenta o espaço entre os botões */
+    width: 37% !important; /* opcional: deixa os botões ocupando toda a largura */
+    font-size: 13px !important; /* ajusta o tamanho da fonte para caber melhor */
+  }
+
+   .cta button:last-child {
+    font-size: 13px !important; 
+    width: 45% !important; /* opcional: deixa os botões ocupando toda a largura */
+  }
+
+  .cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 17% !important;
+  }
+}
+    </style>
+
+    <style>
+
+/* Responsivo apenas para 320px */
+@media (max-width: 320px) {
+    .hero-content h1 {
+        font-size: 33px;
+        margin-top: 50%;
+    }
+}
+</style>
+<style>
+/* Responsivo apenas para 320px */
+@media (max-width: 320px) {
+    .cta button {
+        width: 60%;           /* ocupa mais espaço na tela pequena */
+        font-size: 15px !important;      /* diminui a fonte para mobile */
+    }
+}
+</style>
+
+        <br><br>
+        <p class="footer-title">Minhas redes:</p>
+<div class="footer-socials">
+  <a href="https://github.com/vitoriadietrich" target="_blank"><i class="fab fa-github"></i></a>
+  <a href="https://www.linkedin.com/in/vitoriadietrich/" target="_blank"><i class="fab fa-linkedin"></i></a>
+  <a href="mailto:dietrichvitoria29@gmail.com"><i class="fas fa-envelope"></i></a>
+  <a href="https://wa.me/5511944039125" target="_blank"><i class="fab fa-whatsapp"></i></a>
+</div>
+    </section>
+
+    <style>
+      /* Responsivo para telas de até 320px */
+@media (max-width: 320px) {
+  .footer-title  {
+    font-size: 14px !important;
+    margin-bottom: 10px;
+  }
+
+  .footer-socials {
+    gap: 10px;
+  }
+
+  .footer-socials a {
+    font-size: 1.3rem; /* ícones menores para caber */
+  }
+}
+    </style>
+    
+    <style>
+  .footer-title {
+  font-size: 1.3rem;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 12px;
+  color: #fff;
+  text-shadow: 0 0 8px #00eaff, 0 0 15px #00eaff;
+  animation: glow 1.8s infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 8px #00eaff, 0 0 15px #00eaff;
+  }
+  to {
+    text-shadow: 0 0 15px #ff00ff, 0 0 25px #ff00ff;
+  }
+}
+    </style>
+
+   <!-- SOBRE -->
+<section id="sobre" style="position: relative; padding:100px 50px; overflow: hidden; background: #0e0e20; display: flex; align-items: center; justify-content: center; gap: 60px; flex-wrap: wrap;">
+
+    <!-- Canvas do fundo tecnológico -->
+    <canvas id="tech-bg" style="position:absolute; top:0; left:0; width:100%; height:100%; z-index:0;"></canvas>
+
+    <!-- Bloco foto + texto -->
+    <div style="
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 60px;
+        z-index:1;
+        flex-wrap: wrap;
+        border-radius: 30px;
+        padding: 50px;
+    ">
+
+        <div class="foto-profissional">
+    <div class="moldura-tec animate-in">
+        <div class="circle-detail"></div> <!-- borda interna máxima total -->
+        <img src="assets/vivi.png" alt="Vitória Dietrich" style="height: 130%; width: 103%;">
+    </div>
+</div>
+
+<style>
+.foto-profissional {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 0;
+    position: relative;
+}
+
+/* Círculo maior */
+.moldura-tec {
+    width: 295px;
+    height: 382px;
+    border-radius: 50%;
+    background-color: #6a0dad;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Borda interna totalmente sobreposta */
+.circle-detail {
+    position: absolute;
+    width: 116%; /* ultrapassa o círculo */
+    height: 110%;
+    border-radius: 50%;
+    border: 20px solid #9b30ff; /* borda bem grossa */
+    box-shadow: inset 0 0 35px #6a0dad, inset 0 0 50px #3b1dff; /* brilho máximo */
+    z-index: 0; /* atrás da foto */
+}
+
+/* Foto dentro do círculo - tamanho original mantido */
+.moldura-tec img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: contain;
+    position: relative; /* acima da borda */
+    z-index: 1;
+}
+
+/* Animação de entrada + balançar */
+@keyframes entrar-esquerda {
+    0% { opacity: 0; transform: translateX(-100px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes balanco {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.animate-in { opacity: 0; }
+.animate-in.visible { animation: entrar-esquerda 1s ease forwards, balanco 3s ease-in-out 1s infinite; }
+</style>
+
+<script>
+const elemento = document.querySelector('.animate-in');
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            elemento.classList.add('visible');
+            observer.unobserve(elemento);
+        }
+    });
+},{threshold:0.5});
+observer.observe(elemento);
+</script>
+
+
+</div>
+
+<!-- ADICIONE NO HEAD OU ANTES DO FECHAMENTO DO BODY -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1200, // duração da animação
+    once: true       // anima uma vez apenas
+  });
+</script>
+
+<!-- ADICIONE ESTA ANIMAÇÃO NO SEU CSS -->
+<style>
+@keyframes rotateCircle {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+</style>
+
+        <!-- Texto -->
+        <div class="sobre-text" data-aos="fade-left" style="max-width:600px; position: relative; z-index:1;">
+            <h2 style="color:#ff00ff; font-size: 17px;">Quem sou eu?</h2>
+            <h1 style="font-size: 30px;">Vitória Dietrich, 
+                <br>
+                desenvolvedora Full-Stack | Análise de Dados</h1>
+            <p style="text-align: justify; color:#fff;">
+                Em 2023, comecei o curso Técnico em Informática, onde aprendi na prática e na teoria a planejar, executar, desenvolver e manter redes e sistemas. Atualmente curso Engenharia da Computação na Universidade Anhembi Morumbi e busco me aprofundar cada vez mais por meio de formações, projetos e experiências práticas. Sou proativa, inovadora, criativa e apaixonada por aprender, com prazer em ajudar o próximo e criar soluções que façam a diferença. Acredito na importância da colaboração, inovação e comprometimento, tanto no desenvolvimento de sistemas quanto em qualquer desafio que enfrento. Meu objetivo é unir conhecimento técnico, criatividade e empatia para transformar ideias em soluções reais e impactantes.
+            </p>
+        </div>
+    </div>
+
+    <style>
+/* Responsivo apenas para 320px */
+@media (max-width: 320px) {
+    .sobre-text {
+        max-width: 95%;        /* ocupa quase toda a largura da tela */
+        padding: 0 10px;       /* padding lateral */
+        margin-top: -50% !important;
+    }
+
+    .sobre-text h2 {
+        font-size: 13px !important;       /* menor que no desktop */
+    }
+
+    .sobre-text h1 {
+        font-size: 16px !important;       /* reduz nome e descrição */
+        line-height: 1.3;
+    }
+
+    .sobre-text p {
+        font-size: 11px;       /* texto menor para caber na tela */
+        line-height: 1.5;
+        text-align: justify;
+    }
+}
+</style>
+
+</section>
+
+<style>
+@keyframes rotateCircle {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+</style>
+
+<script>
+const canvas = document.getElementById('tech-bg');
+const ctx = canvas.getContext('2d');
+canvas.width = canvas.offsetWidth;
+canvas.height = canvas.offsetHeight;
+
+let points = [];
+let pointCount = 50;
+
+// Inicializa pontos para linhas conectadas
+for(let i=0; i<pointCount; i++){
+    points.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random()-0.5)*0.3,
+        vy: (Math.random()-0.5)*0.3
+    });
+}
+
+function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    // Desenha linhas conectando pontos próximos
+    for(let i=0;i<points.length;i++){
+        let p1 = points[i];
+        for(let j=i+1;j<points.length;j++){
+            let p2 = points[j];
+            let dist = Math.hypot(p1.x-p2.x, p1.y-p2.y);
+            if(dist < 150){
+                ctx.strokeStyle = `rgba(123,47,247,${1 - dist/150})`;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(p1.x,p1.y);
+                ctx.lineTo(p2.x,p2.y);
+                ctx.stroke();
+            }
+        }
+    }
+
+    // Atualiza posição dos pontos
+    for(let p of points){
+        p.x += p.vx;
+        p.y += p.vy;
+        if(p.x<0 || p.x>canvas.width) p.vx *= -1;
+        if(p.y<0 || p.y>canvas.height) p.vy *= -1;
+    }
+
+    requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <h2 data-aos="fade-up">Minhas Skills</h2>
+        <div class="skills-container">
+            <div class="skill-card" data-aos="fade-up">
+                <i class="fas fa-laptop-code skill-icon"></i>
+                <h3>Front-End</h3>
+                <p>HTML, CSS, JavaScript e Bootstrap</p>
+            </div>
+            <div class="skill-card" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-server skill-icon"></i>
+                <h3>Back-End</h3>
+                <p>Python e PHP</p>
+            </div>
+            <div class="skill-card" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-database skill-icon"></i>
+                <h3>Banco de Dados</h3>
+                <p>SQL e MySQL</p>
+            </div>
+        </div>
+    </section>
+
+    <style>
+/* Responsivo apenas para 320px */
+@media (max-width: 320px) {
+    #skills .skills-container {
+        display: flex;
+        flex-direction: column; /* empilha os cards */
+        align-items: center;    /* centraliza os cards */
+        gap: 15px;              /* espaço entre eles */
+    }
+
+    .skill-card {
+        width: 90%;            /* ocupa quase toda a largura */
+        text-align: center;    /* centraliza texto e ícones */
+    }
+
+    .skill-card h3 {
+        font-size: 16px;       /* reduz tamanho do título */
+    }
+
+    #skills h2 {
+      font-size: 26px !important;
+      margin-top: -30%;
+    }
+
+    .skill-card p {
+        font-size: 14px;       /* reduz tamanho do texto */
+    }
+
+    .skill-icon {
+        font-size: 36px;       /* reduz o tamanho do ícone */
+        margin-bottom: 8px;
+    }
+}
+</style>
+
+    <style>
+      /* Modo claro para Skills */
+body.light-mode #skills {
+    background: #f5f5f5; /* fundo claro */
+    color: #000; /* texto preto */
+}
+
+body.light-mode #skills h2 {
+    color: #00eeff; /* título preto */
+}
+
+body.light-mode .skill-card {
+    background: #ffffff;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1); /* sombra mais suave */
+}
+
+body.light-mode .skill-card h3,
+body.light-mode .skill-card p {
+    color: #000; /* letras pretas */
+}
+
+body.light-mode .skill-icon {
+    color: #00eeff; /* cor tecnológica para ícones no modo claro */ 
+}
+
+body.light-mode .skill-card:hover .skill-icon {
+    color: #ff00ff; /* mantém destaque ao passar o mouse */
+}
+    </style>
+
+   <!-- PROJETOS -->
+<section id="portfolio" class="portfolio-section">
+    <p class="subtitulo">Conheça mais sobre</p>
+  <h2 data-aos="fade-up">Meus Projetos</h2>
+
+  <style>
+/* Responsivo apenas para 320px */
+@media (max-width: 320px) {
+    #portfolio .subtitulo {
+        font-size: 11px;       /* menor subtítulo */
+        text-align: center;    /* centralizado */
+        margin-bottom: 5px;
+    }
+
+    #portfolio h2 {
+        font-size: 26px;       /* título menor */
+        text-align: center;    /* centralizado */
+    }
+
+    #portfolio {
+      margin-top: -20% !important;
+    }
+}
+</style>
+
+  <style>
+    .subtitulo {
+    font-size: 14px; /* tamanho um pouco maior que o normal */
+    color: #ca61ff;    /* cor vibrante, pode mudar */
+    letter-spacing: 2px; /* espaçamento entre letras */
+    text-transform: uppercase; /* deixa maiúsculo */
+    font-weight: 500;   /* semi-bold */
+    margin-bottom: 10px; /* espaço abaixo */
+    display: inline-block; /* pra não ocupar linha inteira */
+    border-left: 3px solid #ffffff; /* detalhe visual à esquerda */
+    padding-left: 10px; /* espaço entre borda e texto */
+}
+/* Modo claro */
+body.light-mode .subtitulo {
+    border-left-color: #00eeff; /* azul no modo claro */
+}
+  </style>
+
+  <div class="carousel-wrapper">
+    <button class="carousel-btn prev">&#10094;</button>
+
+    <div class="projects-container">
+      <!-- Dietrich -->
+      <div class="project-card">
+        <div class="img-wrapper">
+          <img src="assets/img1.png" alt="Dietrich - Temperos" style="background-color: #ffa600; border-radius: 10px;">
+        </div>
+        <h3>Dietrich - Temperos e Produtos Naturais</h3>
+        <p>Plataforma para comprar produtos naturais de alta qualidade de forma prática e confiável.</p>
+        <div class="tech"><span>Figma</span><span>HTML/CSS</span><span>JavaScript</span><span>PHP</span><span>SQL/MySQL</span><span>Bootstrap</span><span>Visual Studio Code</span></div>
+        <a class="button" href="https://stately-zuccutto-706f95.netlify.app/" target="_blank" style="width: 40%; margin-left: 29%; margin-top: 5%;">Acesse o projeto</a>
+      </div>
+      
+      <!-- POLIBEE Web -->
+      <div class="project-card">
+        <div class="img-wrapper">
+          <img src="assets/pri1.png" alt="Polibee Web" style="background-color: #ffd000; border-radius: 10px;">
+        </div>
+        <h3>POLIBEE - Web</h3>
+        <p>Plataforma em versão web para conectar apicultores e agricultores, facilitando o aluguel de colmeias.</p>
+        <div class="tech"><span>Figma</span><span>HTML/CSS</span><span>JavaScript</span><span>GitHub</span><span>Bootstrap</span><span>Visual Studio Code</span></div>
+        <a class="button" href="https://www.figma.com/design/fQyx4gp9487n6qo4xvF6yj/POLIBEE?node-id=0-1&p=f&t=YkyuXIzmUFkl6Iin-0" style="width: 40%; margin-left: 29%; margin-top: 5%;">Acesse o projeto</a>
+      </div>
+
+      <!-- POLIBEE Mobile -->
+      <div class="project-card">
+        <div class="img-wrapper">
+          <img src="assets/poli.png" alt="Polibee Mobile" style="background-color: #ffcc00; border-radius: 10px;">
+        </div>
+        <h3>POLIBEE - Mobile</h3>
+        <p>Plataforma em versão mobile para conectar apicultores e agricultores, facilitando o aluguel de colmeias.</p>
+        <div class="tech"><span>Figma</span><span>Kotlin</span><span>Android Studio</span><span>MongoDB</span><span>GitHub</span></div>
+        <a class="button" href="https://www.figma.com/design/iqqhlXaE9Umvtz0JOLdCcj/PLATAFORMA?node-id=0-1&p=f&t=mFKSFYvspq1k5yXi-0" style="width: 40%; margin-left: 29%; margin-top: 5%;">Acesse o projeto</a>
+      </div>
+
+      <!-- Colmeia Inteligente -->
+      <div class="project-card">
+        <div class="img-wrapper">
+          <img src="assets/col.png" alt="Colmeia Inteligente" style="background-color: #6f5a2c; border-radius: 10px;">
+        </div>
+        <h3>Colmeia Inteligente com Arduino</h3>
+        <p>Sistema para monitorar em tempo real a saúde das abelhas, exibindo temperatura e umidade.</p>
+        <div class="tech"><span>C++</span><span>Arduino UNO</span><span>Display LCD</span><span>Sensor DHT11</span><span>MDF</span><span>Protoboard</span><span>Cabos</span><span>Resistor 10K</span><span>GitHub</span></div>
+        <a class="button" href="https://github.com/vitoriadietrich/Relatorio_Tecnico_Colmeia_Inteligente_Arduino" style="width: 40%; margin-left: 29%; margin-top: 5%;">Acesse o projeto</a>
+      </div>
+
+      <!-- Hidrômetro Inteligente com App -->
+      <div class="project-card">
+        <div class="img-wrapper">
+          <img src="assets/img11.png" alt="Watify" style="background-color: #eefbff; border-radius: 10px;">
+        </div>
+        <h3>Watify</h3>
+        <p>Aplicativo interativo que mostra em tempo real o quanto você está gastando de água, ajuda a economizar com alertas inteligentes e dicas práticas para reduzir o desperdício.</p>
+        <div class="tech" style="margin-left: 35%;"><span>Figma</span><span>Canva</span></div>
+        <a class="button" href="https://www.figma.com/design/VfMFimFD5fzvsgje7BnElX/Projeto---IoT?node-id=0-1&p=f&t=MGFy93qyw0aJK59N-0" style="width: 40%; margin-left: 29%; margin-top: 5%;">Acesse o projeto</a>
+      </div>
+
+      <!-- Jovem Germânico -->
+      <div class="project-card">
+        <div class="img-wrapper">
+          <img src="assets/img2.png" alt="Jovem Germânico" style="background-color: #ffa200; border-radius: 10px;">
+        </div>
+        <h3>Jovem Germânico</h3>
+        <p>Plataforma interativa de curiosidades e conteúdos sobre a cultura alemã.</p>
+        <div class="tech"><span>HTML/CSS</span><span>JavaScript</span><span>Figma</span><span>Bootstrap</span><span>Visual Studio Code</span></div>
+        <a class="button" href="https://ephemeral-dieffenbachia-43b326.netlify.app/" style="width: 40%; margin-left: 29%; margin-top: 5%;">Acesse o projeto</a>
+      </div>
+
+      <!-- GameOn -->
+      <div class="project-card">
+        <div class="img-wrapper">
+          <img src="assets/img3.png" alt="GameOn" style="background-color: #000000; border-radius: 10px;">
+        </div>
+        <h3>GameOn</h3>
+        <p>Plataforma ativa para ficar por dentro de lançamentos e notícias de jogos.</p>
+        <div class="tech"><span>Figma</span><span>JavaScript</span><span>HTML/CSS</span><span>SQL</span><span>Bootstrap</span><span>Visual Studio Code</span><span>GitHub</span></div>
+        <a class="button" href="https://github.com/vitoriadietrich/GameOn" style="width: 40%; margin-left: 29%; margin-top: 5%;">Acesse o projeto</a>
+      </div>
+
+      <!-- LevSong -->
+      <div class="project-card">
+        <div class="img-wrapper">
+          <img src="assets/lev.png" alt="LevSong" style="background-color: #ffc8c8; border-radius: 10px;">
+        </div>
+        <h3>LevSong</h3>
+        <p>Aplicativo para escutar louvores tranquilos, criando momentos de reflexão e paz com músicas selecionadas.</p>
+        <div class="tech"><span>Figma</span><span>Android Studio</span><span>Kotlin</span><span>GitHub</span><span>Canva</span></div>
+        <a class="button" href="https://github.com/vitoriadietrich/LevSong" style="width: 40%; margin-left: 29%; margin-top: 5%;">Acesse o projeto</a>
+      </div>
+
+      <!-- Kito -->
+      <div class="project-card">
+        <div class="img-wrapper">
+          <img src="assets/img8.png" alt="Kito" style="background-color: #9ee5ff; border-radius: 10px;">
+        </div>
+        <h3>Kito</h3>
+        <p>Aplicativo de ensino de matemática com níveis básico, intermediário e avançado, tornando o aprendizado divertido e progressivo, como um Duolingo da matemática.</p>
+        <div class="tech" style="margin-left: 35%;"><span>Figma</span><span>Canva</span></div>
+        <a class="button" href="https://www.figma.com/design/6ewE0Cb01BHLhKoX0EnB0U/App-de-Matem%C3%A1tica?node-id=0-1&p=f&t=eVulQzz0K96drJI2-0" style="width: 40%; margin-left: 29%; margin-top: 5%;">Acesse o projeto</a>
+      </div>
+
+      <!-- VersoVivo -->
+      <div class="project-card">
+        <div class="img-wrapper">
+          <img src="assets/img4.png" alt="VersoVivo" style="background-color: #0e0034; border-radius: 10px;">
+        </div>
+        <h3>VersoVivo</h3>
+        <p>Plataforma para descobrir e acompanhar batalhas de rap, com todas as informações de data, hora e local.</p>
+        <div class="tech"><span>Figma</span><span>JavaScript</span><span>HTML/CSS</span><span>SQL/MySQL</span><span>GitHub</span><span>PHP</span><span>Bootstrap</span><span>Visual Studio Code</span></div>
+        <a class="button" href="https://ubiquitous-malasada-f8bffd.netlify.app/" style="width: 40%; margin-left: 29%; margin-top: 5%;">Acesse o projeto</a>
+      </div>
+
+      <!-- AstroSPACE Mobile -->
+      <div class="project-card">
+        <div class="img-wrapper">
+          <img src="assets/music.png" alt="AstroSPACE Mobile" style="background-color: #efb1ff; border-radius: 10px;">
+        </div>
+        <h3>AstroSPACE - Mobile</h3>
+        <p>Plataforma em versão mobile para escutar música e acompanhar artistas, com playlists, lançamentos e novidades do cenário musical.</p>
+        <div class="tech" style="margin-left: 35%;"><span>Figma</span><span>Canva</span></div>
+        <a class="button" href="https://www.figma.com/design/IcJBlzqyxB42Hiwg1fP0C4/Playlist-Music?node-id=0-1&p=f&t=XVl0jiHnuaXsxJUZ-0" style="width: 40%; margin-left: 29%; margin-top: 5%;">Acesse o projeto</a>
+      </div>
+
+      <!-- AstroSPACE Web -->
+      <div class="project-card">
+        <div class="img-wrapper">
+          <img src="assets/img7.png" alt="AstroSPACE Web" style="background-color: #e7c9ff; border-radius: 10px;">
+        </div>
+        <h3>AstroSPACE - Web</h3>
+        <p>Plataforma em versão web para escutar música e acompanhar artistas, com playlists, lançamentos e novidades do cenário musical.</p>
+        <div class="tech" style="margin-left: 35%;"><span>Figma</span><span>Canva</span></div>
+        <a class="button" href="https://www.figma.com/design/IcJBlzqyxB42Hiwg1fP0C4/Playlist-Music?node-id=114-1145&p=f&t=XVl0jiHnuaXsxJUZ-0" style="width: 40%; margin-left: 29%; margin-top: 5%;">Acesse o projeto</a>
+      </div>
+      <!-- JavaCoffee -->
+      <div class="project-card">
+        <div class="img-wrapper">
+          <img src="assets/img10.png" alt="JavaCoffee" style="background-color: #323232; border-radius: 10px;">
+        </div>
+        <h3>JavaCoffee</h3>
+        <p>Aplicativo que mostra opções de cafés para escolher, permite descobrir novos sabores e ainda participa de sorteios exclusivos.</p>
+        <div class="tech"><span>Figma</span><span>Canva</span><span>Android Studio</span><span>Kotlin</span><span>GitHub</span></div>
+        <a class="button" href="https://github.com/vitoriadietrich/JavaCoffee" style="width: 40%; margin-left: 29%; margin-top: 5%;">Acesse o projeto</a>
+      </div>
+    </div>
+    <button class="carousel-btn next">&#10095;</button>
+  </div>
+</section>
+
+<style>
+/* CARROSSEL */
+.carousel-wrapper {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 0;
+}
+
+.projects-container {
+  display: flex;
+  gap: 10px;
+  transition: transform 0.5s ease;
+  cursor: grab;
+}
+
+.project-card {
+  flex: 0 0 250px;
+  background: #1a1a2e;
+  border-radius: 15px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+}
+
+.project-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain; /* evita cortar imagens */
+  background: #111;
+}
+
+.project-card h3 {
+  color: #00f0ff;
+  font-size: 1.2rem;
+  margin: 10px;
+}
+
+.project-card p {
+  color: #ccc;
+  font-size: 0.85rem;
+  margin: 0 10px 10px;
+}
+
+.project-card .tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0 10px 10px;
+}
+
+.project-card .tech span {
+  background: #ff00ff;
+  padding: 3px 7px;
+  border-radius: 5px;
+  font-size: 0.7rem;
+}
+
+.project-card .button {
+  display: inline-block;
+  text-decoration: none;
+  color: #0f0f0f;
+  background: #00f0ff;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  margin: 0 10px 10px;
+  text-align: center;
+  font-size: 0.8rem;
+  transition: all 0.3s ease;
+}
+
+.project-card .button:hover {
+  background: #ff00ff;
+  transform: scale(1.05);
+}
+
+/* Botões do carrossel */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #00f0ff;
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 0 15px #00f0ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: all 0.3s ease;
+}
+
+.carousel-btn:hover {
+  background: #ff00ff;
+  color: #fff;
+  box-shadow: 0 0 20px #ff00ff;
+}
+
+.carousel-btn.prev { left: 10px; }
+.carousel-btn.next { right: 10px; }
+
+@media (max-width: 768px) {
+  .project-card { flex: 0 0 180px; }
+  .project-card img { height: 140px; }
+  .carousel-btn { width: 40px; height: 40px; font-size: 1.2rem; }
+}
+
+.project-card {
+  flex: 0 0 250px;
+  background: #1a1a2e;
+  border-radius: 15px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 20px #00f0ff, 0 0 30px #ff00ff, 0 0 40px #00f0ff, 0 0 50px #ff00ff;
+}
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+  const track = document.querySelector('.projects-container');
+  const cards = Array.from(track.children);
+  const prevBtn = document.querySelector('.carousel-btn.prev');
+  const nextBtn = document.querySelector('.carousel-btn.next');
+  let currentIndex = 0;
+
+  function updateCarousel() {
+  const cardWidth = cards[0].offsetWidth + 10;
+  const maxTranslateX = track.scrollWidth - track.parentElement.offsetWidth + 5; // adiciona 5px de folga
+  const translateX = Math.min(currentIndex * cardWidth, maxTranslateX);
+  track.style.transform = `translateX(-${translateX}px)`;
+}
+
+  prevBtn.addEventListener('click', () => {
+    if (currentIndex > 0) currentIndex--;
+    updateCarousel();
+  });
+
+  nextBtn.addEventListener('click', () => {
+    const cardWidth = cards[0].offsetWidth + 10;
+    const trackWidth = track.scrollWidth;
+    const containerWidth = track.parentElement.offsetWidth;
+    const maxTranslateX = trackWidth - containerWidth;
+    let currentTranslateX = currentIndex * cardWidth;
+
+    if (currentTranslateX + cardWidth <= maxTranslateX) {
+      currentIndex++;
+    } else {
+      currentIndex = Math.ceil(maxTranslateX / cardWidth);
+    }
+
+    updateCarousel();
+  });
+
+  // Drag e touch
+  let isDragging = false, startX = 0, moveX = 0;
+
+  track.addEventListener('mousedown', e => {
+    isDragging = true;
+    startX = e.pageX;
+    track.style.transition = 'none';
+  });
+
+  document.addEventListener('mousemove', e => {
+    if (!isDragging) return;
+    moveX = e.pageX - startX;
+    track.style.transform = `translateX(${-currentIndex * (cards[0].offsetWidth + 10) + moveX}px)`;
+  });
+
+  document.addEventListener('mouseup', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    track.style.transition = 'transform 0.5s ease';
+    if (moveX < -50) nextBtn.click();
+    else if (moveX > 50) prevBtn.click();
+    else updateCarousel();
+    moveX = 0;
+  });
+
+  track.addEventListener('touchstart', e => {
+    isDragging = true;
+    startX = e.touches[0].clientX;
+    track.style.transition = 'none';
+  });
+
+  track.addEventListener('touchmove', e => {
+    if (!isDragging) return;
+    moveX = e.touches[0].clientX - startX;
+    track.style.transform = `translateX(${-currentIndex * (cards[0].offsetWidth + 10) + moveX}px)`;
+  });
+
+  track.addEventListener('touchend', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    track.style.transition = 'transform 0.5s ease';
+    if (moveX < -50) nextBtn.click();
+    else if (moveX > 50) prevBtn.click();
+    else updateCarousel();
+    moveX = 0;
+  });
+});
+</script>
+
+    <!-- CONTATO -->
+    <section id="contato">
+        <div class="contato-container">
+            <h2 data-aos="fade-up">Entre em contato</h2>
+            <p data-aos="fade-up" data-aos-delay="200">Gostaria de mais informações? Sinta-se à vontade para me enviar uma mensagem.</p>
+            <form class="contact-form" action="https://formspree.io/f/mbllaoab" method="POST" data-aos="fade-up" data-aos-delay="400">
+                <div class="input-group">
+                    <input type="text" name="nome" placeholder="Nome" required>
+                    <label>Nome</label>
+                </div>
+                <div class="input-group">
+                    <input type="email" name="email" placeholder="E-mail" required>
+                    <label>E-mail</label>
+                </div>
+                <div class="input-group">
+                    <textarea name="mensagem" placeholder="Escreva sua mensagem..." rows="5" required></textarea>
+                    <label>Mensagem</label>
+                </div>
+                <button type="submit" class="btn-submit">Enviar <i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <style>
+/* Responsivo apenas para 320px */
+@media (max-width: 320px) {
+    #contato h2 {
+        font-size: 26px;      /* diminui o título */
+        text-align: center;    /* centraliza */
+        margin-top: -24% !important;
+    }
+
+    #contato p {
+        font-size: 12px;       /* diminui o parágrafo */
+        text-align: center;    /* centraliza */
+        padding: 0 10px;       /* espaço lateral para não encostar na borda */
+    }
+}
+</style>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <p>© 2025 Todos os direitos reservados. Desenvolvido por Vitória de Jesus Dietrich │ Dev.</p>
+            <div class="footer-socials">
+                <a href="https://github.com/vitoriadietrich" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/vitoriadietrich/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="mailto:dietrichvitoria29@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+        <canvas id="footer-particles"></canvas>
+    </footer>
+
+    <style>
+     @media (max-width: 320px) {
+    .footer-container p {
+        font-size: 11px;   /* menor no celular */
+        max-width: 100%;   /* ocupa mais espaço */
+        padding: 0 5px;    /* espaço lateral */
+    }
+  }
+    </style>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // PARTICLES HERO
+        particlesJS("particles-js", {
+            particles: { number: { value:80, density:{enable:true,value_area:800}}, color:{value:["#00f0ff","#ff00ff","#ffffff"]}, shape:{type:"circle"}, opacity:{value:0.5}, size:{value:3}, line_linked:{enable:true,distance:120,color:"#ffffff",opacity:0.3,width:1}, move:{enable:true,speed:2,direction:"none",out_mode:"out"}}
+        });
+
+        // PARTICLES FOOTER
+        particlesJS("footer-particles", {
+            particles: { number: { value:60, density:{enable:true,value_area:800}}, color:{value:"#00f0ff"}, shape:{type:"circle"}, opacity:{value:0.6, random:true}, size:{value:3, random:true}, line_linked:{enable:true,distance:120,color:"#00f0ff",opacity:0.3,width:1}, move:{enable:true,speed:2,direction:"none",out_mode:"out"} },
+            interactivity: { events:{ onhover:{enable:true,mode:"repulse"}, onclick:{enable:true,mode:"push"}}, modes:{ repulse:{distance:100}, push:{particles_nb:4} } },
+            retina_detect:true
+        });
+
+        // AOS
+        AOS.init({ once:true, duration:1000 });
+
+        // TYPED EFFECT
+        const typedText = ["Desenvolvedora Inovadora","Desenvolvedora Criativa","Solucionadora de Problemas"];
+        let typedIndex=0, charIndex=0;
+        const typedElement=document.getElementById("typed");
+
+        function type(){ if(charIndex<typedText[typedIndex].length){ typedElement.textContent+=typedText[typedIndex].charAt(charIndex); charIndex++; setTimeout(type,100); } else setTimeout(erase,1500); }
+        function erase(){ if(charIndex>0){ typedElement.textContent=typedText[typedIndex].substring(0,charIndex-1); charIndex--; setTimeout(erase,50); } else { typedIndex=(typedIndex+1)%typedText.length; setTimeout(type,500); } }
+        document.addEventListener("DOMContentLoaded", type);
+
+        // CAROUSEL
+        const track = document.querySelector('.carousel-track');
+        const cards = Array.from(track.children);
+        const prevBtn = document.querySelector('.carousel-btn.prev');
+        const nextBtn = document.querySelector('.carousel-btn.next');
+        let currentIndex = 0;
+        function updateCarousel(){ const cardWidth=cards[0].getBoundingClientRect().width+40; track.style.transform=`translateX(-${currentIndex*cardWidth}px)`; }
+        prevBtn.addEventListener('click',()=>{ if(currentIndex>0){ currentIndex--; updateCarousel(); }});
+        nextBtn.addEventListener('click',()=>{ if(currentIndex<cards.length-1){ currentIndex++; updateCarousel(); }});
+    </script>
+</body>
+</html>
